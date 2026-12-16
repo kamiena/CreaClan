@@ -138,6 +138,18 @@ Claude の作業ブランチ（`claude/…`）に入れただけでは公開さ�
 - `tools/check-data.mjs` の `BASE`
 - `sitemap.xml`（`node tools/check-data.mjs` で作り直されます）
 
+## Google 検索について
+
+- `index.html` の `<head>` に、検索向けの情報が入っています。
+  - `title` / `description`：検索結果に出るタイトルと説明文
+  - `canonical`：正式な URL（`https://kamiena.github.io/CreaClan/`）
+  - `application/ld+json`：Google 向けのサイト情報（サークル・公式アカウント・作品）。作品が増えたら、ここにも足してください
+- `sitemap.xml` は `node tools/check-data.mjs` で自動更新されます。
+- Google Search Console（https://search.google.com/search-console）に、URL プレフィックス `https://kamiena.github.io/CreaClan/` で登録して使います。
+  - 所有権の確認は「HTML タグ」の方法で、`<meta name="google-site-verification" …>` を `index.html` の `<head>` に入れます（消すと確認が外れるので残しておく）
+  - サイトマップは `https://kamiena.github.io/CreaClan/sitemap.xml` を送信します
+- 旧サイト（Google サイト）は「移転しました」のページだけにして、「検索エンジンに表示しないようにリクエスト」をオンにしています（オフに戻さない）。
+
 ## 更新するときの注意
 
 - CSS や JS（`assets/css/style.css`・`assets/js/*.js`）を変えたら、全 HTML の `?v=20261110c` の数字を新しくしてください（見に来た人のブラウザに古いファイルが残らないように）。データファイル（`assets/data/*.js`）は不要です。
