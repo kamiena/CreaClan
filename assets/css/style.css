@@ -112,7 +112,7 @@ strong { font-weight: 800; }
 .icon { width: 1em; height: 1em; flex: none; fill: currentColor; }
 
 /* 日本語の改行位置（見出しや短い文は文節で折り返す。対応していないブラウザでは通常どおり） */
-.wrap-phrase, .sec-title__ja, .sec-lead, .hero__catch, .pickup__title, .news-item__title, .work-card__title, .work-card__catch, .work-card__genre, .work-card__spec dd,
+.wrap-phrase, .sec-title__ja, .sec-lead, .hero__catch, .pickup__title, .news-item__title, .work-card__title, .work-card__catch, .work-card__genre, .work-card__spec dd, .work-card__note,
 .mini-work__genre, .content-card__title, .goods-card__name, .guide-banner__title, .guide-block__title, .tl-item p, .mini-work__title,
 .about-intro__lead, .concept span, .chara-card__text, .leader__text, .sub-title { word-break: auto-phrase; text-wrap: pretty; }
 .nowrap { white-space: nowrap; }
