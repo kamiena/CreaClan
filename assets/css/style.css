@@ -112,8 +112,8 @@ strong { font-weight: 800; }
 .icon { width: 1em; height: 1em; flex: none; fill: currentColor; }
 
 /* 日本語の改行位置（見出しや短い文は文節で折り返す。対応していないブラウザでは通常どおり） */
-.wrap-phrase, .sec-title__ja, .sec-lead, .hero__catch, .pickup__title, .news-item__title, .work-card__title, .work-card__catch,
-.content-card__title, .goods-card__name, .guide-banner__title, .guide-block__title, .tl-item p, .mini-work__title,
+.wrap-phrase, .sec-title__ja, .sec-lead, .hero__catch, .pickup__title, .news-item__title, .work-card__title, .work-card__catch, .work-card__genre, .work-card__spec dd,
+.mini-work__genre, .content-card__title, .goods-card__name, .guide-banner__title, .guide-block__title, .tl-item p, .mini-work__title,
 .about-intro__lead, .concept span, .chara-card__text, .leader__text, .sub-title { word-break: auto-phrase; text-wrap: pretty; }
 .nowrap { white-space: nowrap; }
 
@@ -671,7 +671,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 calc(var(--edge) + 4px
 
 .mini-work { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: center; padding: 12px; }
 @media (max-width: 479.98px) { .mini-work { grid-template-columns: 1fr; } }
-.mini-work__img { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
+.mini-work__img { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
 .mini-work__img img { width: 100%; height: 100%; object-fit: cover; }
 .mini-work__title { font-weight: 800; font-size: 17px; }
 .mini-work__genre { font-size: 12.5px; color: var(--muted); font-weight: 700; }
@@ -680,9 +680,14 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 calc(var(--edge) + 4px
 /* ---------- Works ---------- */
 .works-grid { display: grid; gap: 54px 28px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 860px) { .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 58px 32px; } }
-.work-card { display: flex; flex-direction: column; border-color: var(--c-light); box-shadow: 0 var(--edge) 0 var(--c-light); }
+.work-card { --card-line: var(--c-light); display: flex; flex-direction: column; border-color: var(--card-line); box-shadow: 0 var(--edge) 0 var(--card-line); }
+/* 黄色の --c-light は背景のクリーム色ととけてしまうので、カードの枠と影だけ1段こい黄色にする */
+.work-card.c-yellow { --card-line: var(--yellow); }
 .work-card__visual { position: relative; display: block; margin: -3px -3px 0; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; aspect-ratio: 16 / 9; background: var(--cream); }
 .work-card__visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+/* 画像がまだない作品：絵の代わりにロゴを出す。枠の内側に収めて、下に線を引く */
+.work-card__visual.is-noimg { margin: 0; border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0; border-bottom: 3px solid var(--card-line); }
+.work-card__visual.is-noimg .thumb-fallback > img { width: 40% !important; margin-bottom: 7%; } /* 左下の「開発中」と重ならないよう、少し小さく上へ */
 a.work-card__visual:hover img { transform: scale(1.04); }
 .work-card__status {
   position: absolute; left: 12px; bottom: 12px;
@@ -703,6 +708,7 @@ a.work-card__visual:hover img { transform: scale(1.04); }
 .work-card__genre { font-size: 12.5px; font-weight: 800; color: var(--c-text); letter-spacing: .04em; line-height: 1.6; }
 .work-card__title { display: grid; font-size: 22px; font-weight: 800; line-height: 1.4; letter-spacing: .05em; }
 .work-card__title a { text-decoration: none; }
+.work-card__title > span { color: var(--orange-text); } /* 公式サイトがない作品も、リンクの作品とタイトルの色をそろえる */
 .work-card__title a:hover { color: var(--c-text); }
 .work-card__title small { font: 600 13.5px/1.4 var(--font-en); color: var(--muted); letter-spacing: .1em; }
 .work-card__catch { font-size: 14px; line-height: 1.8; }

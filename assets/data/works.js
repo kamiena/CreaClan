@@ -128,7 +128,7 @@ window.CC_WORKS = [
   {
     id: "garden-dash",
     title: "ガーデンダッシュ",
-    titleEn: "GardenDash",
+    titleEn: "Garden Dash",
     status: "dev",
     statusLabel: "開発中",
     color: "yellow",
@@ -138,7 +138,7 @@ window.CC_WORKS = [
     imageAlt: "『ガーデンダッシュ』",
     tags: ["『ガーデンハント』スピンオフ", "8人でかけっこ"],
     specs: [
-      ["ジャンル", "ヌメヌメかけっこレース"],
+      ["ジャンル", "かけっこレース"],
       ["プラットフォーム", "未定"],
       ["発売時期", "未定"],
     ],

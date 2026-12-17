@@ -243,7 +243,11 @@
     return html;
   }
   function miniWork(w) {
-    return '<div class="card mini-work"><a class="mini-work__img" ' + linkAttrs(w.site) + ' tabindex="-1" aria-hidden="true"><img src="' + esc(w.image) + '" alt="" loading="lazy"></a>' +
+    // 画像がまだない作品（開発中）はロゴを出し、公式サイトがなければリンクにしない
+    var img = w.image ? '<img src="' + esc(w.image) + '" alt="" loading="lazy">'
+      : '<span class="thumb-fallback"><img src="assets/img/logo/mark.svg" alt="" width="888" height="580"></span>';
+    return '<div class="card mini-work">' +
+      (w.site ? '<a class="mini-work__img" ' + linkAttrs(w.site) + ' tabindex="-1" aria-hidden="true">' + img + '</a>' : '<div class="mini-work__img" aria-hidden="true">' + img + '</div>') +
       '<div><p class="mini-work__genre">' + esc(w.genre) + '</p><p class="mini-work__title">' + esc(w.title) + '</p>' +
       '<div class="btn-row">' + workLinkButtons(w, true) + '</div></div></div>';
   }
@@ -258,8 +262,8 @@
       '<span class="work-card__status">' + esc(w.statusLabel) + '</span>' +
       (w.badge ? '<span class="work-card__badge">' + esc(w.badge) + '</span>' : '');
     return '<article class="card work-card c-' + esc(w.color) + (w.secret ? ' is-secret' : '') + ' reveal" style="--delay:' + (i % 2 * 0.08) + 's">' +
-      (w.site ? '<a class="work-card__visual" ' + linkAttrs(w.site) + ' tabindex="-1" aria-hidden="true">' + visual + '</a>'
-        : '<div class="work-card__visual">' + visual + '</div>') +
+      (w.site ? '<a class="work-card__visual' + (w.image ? '' : ' is-noimg') + '" ' + linkAttrs(w.site) + ' tabindex="-1" aria-hidden="true">' + visual + '</a>'
+        : '<div class="work-card__visual' + (w.image ? '' : ' is-noimg') + '">' + visual + '</div>') +
       '<div class="work-card__body">' +
       '<p class="work-card__genre">' + esc(w.genre) + '</p>' +
       '<h3 class="work-card__title">' + (w.site ? '<a ' + linkAttrs(w.site) + '>' + esc(w.title) + '<span class="visually-hidden">（公式サイトを開く）</span></a>' : '<span>' + esc(w.title) + '</span>') +
