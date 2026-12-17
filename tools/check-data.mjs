@@ -83,8 +83,9 @@ CC_NEWS.forEach((n, i) => {
 // 作品
 CC_WORKS.forEach((w, i) => {
   const where = `works.js ${w.id || `#${i + 1}`}`;
-  ['id', 'title', 'titleEn', 'status', 'statusLabel', 'color', 'genre', 'catch', 'image'].forEach((k) => { if (!w[k]) err(where, `${k} がありません`); });
-  if (!w.site && !w.secret) err(where, 'site（作品の公式サイトのURL）がありません（まだヒミツの作品なら secret: true）');
+  ['id', 'title', 'titleEn', 'status', 'statusLabel', 'color', 'genre', 'catch'].forEach((k) => { if (!w[k]) err(where, `${k} がありません`); });
+  if (!w.image && w.status !== 'dev') err(where, 'image がありません（画像がまだないのは開発中の作品だけにしてください）');
+  if (!w.site && !w.secret && w.status !== 'dev') err(where, 'site（作品の公式サイトのURL）がありません（まだヒミツの作品なら secret: true）');
   if (w.color && !COLORS.includes(w.color)) err(where, `color は ${COLORS.join(' / ')} のどれかにしてください`);
   ['image', 'logo', 'chara'].forEach((k) => { if (w[k] && !exists(w[k])) err(where, `${k} の画像 ${w[k]} が見つかりません`); });
   (w.screenshots || []).forEach((s) => { if (!exists(s)) err(where, `スクリーンショット ${s} が見つかりません`); });

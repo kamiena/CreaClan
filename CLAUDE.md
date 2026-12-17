@@ -18,7 +18,7 @@
 3. `assets/data/news.js` の `window.CC_NEWS = [` の直後に追加する。
    - `id`：`YYYY-MM-DD-英語の短い名前`（例 `2026-11-01-c109`）
    - `category`：`info`（お知らせ）/ `release`（作品）/ `event`（イベント）/ `goods`（グッズ）。メディア掲載はニュースにせず `media.js` へ
-   - 作品に関係するなら `work` に作品の id（`garden-hunt` / `traps` / `crea-run`）。発表前の新作（`new`、`secret: true`）のことは、本人が公開した範囲しか書かない
+   - 作品に関係するなら `work` に作品の id（`crea-run` / `garden-hunt` / `traps` / `garden-dash`）。発表前の新作（`new`、`secret: true`）のことは、本人が公開した範囲しか書かない
    - X の投稿などがあれば `links` にボタンとして入れる
 4. 必要に応じて、ほかも更新する：
    - トップのスライド → `assets/data/pickup.js`（大きなお知らせのとき）

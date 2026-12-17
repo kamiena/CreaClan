@@ -25,6 +25,7 @@ window.CC_MEDIA = {
   ],
 
   articles: [
+  { date: "2026-11-26", media: "17173.com", title: "《花园狩猎》首次海外参展！WePlay参展纪念限时80%折扣！（中国語記事）", url: "https://news.17173.com/content/11262026/001120893.shtml", type: "イベント紹介", work: "garden-hunt" },
   { date: "2026-08-18", media: "ゲーム前線 / Gaming Frontline", title: "【徹底解説】ガーデンハント レビュー「パックマンライクなゲーム」", url: "https://gamezensen.hatenablog.com/entry/Garden_Hunt_rreview", type: "レビュー", work: "garden-hunt" },
   { date: "2026-06-26", media: "ars●bit", title: "常設展示「404ゲームセンター：ars●bitセレクション」が始動（第1弾で『ガーデンハント』を展示）", url: "https://www.arsobit.com/exhibitions-20260626/", type: "展示", work: "garden-hunt" },
   { date: "2026-05-07", media: "Kaburanai Games", title: "【東京ゲームダンジョン12】イベントレポ", url: "https://gamersizayuke.com/tyokyogamedungeon12_report/", type: "イベントレポ", work: "garden-hunt" },
@@ -54,7 +55,6 @@ window.CC_MEDIA = {
   { id: "yDoQKCvtmFM", work: "garden-hunt", channel: "天瀬モモ Amase Momo", title: "ゲーム下手くそVtuber、ガーデンハントやるぞ！！！ #天瀬モモ" },
   { id: "8aPFZCQ5_mA", work: "crea-run", channel: "けーしー劇場【ローグライク・インディーゲーム実況】", title: "【アプリ紹介】製作！破壊！爆走少女【走れ！クレアちゃん】" },
   { id: "Z62IY5C-rz8", work: "garden-hunt", channel: "Nyanco Channel", title: "Garden Hunt? Slug Tag in the Garden!" },
-  { id: "LtoO77_HNPo", work: "crea-run", channel: "ホビドワ", title: "【単発実況】走れ！クレアちゃん【ラン＆ジャンプ＆クラフト！】" },
   { id: "_DdCMyDDk_M", work: "garden-hunt", channel: "被弾の人【インディーゲーム・DL専用ゲーム紹介】", title: "コミケで買った同人ゲーをひたすらやっていく→年越し角かじり会場【MHW:IB】" },
   { id: "3a6mh-EnXBk", work: "crea-run", channel: "スマホゲーム紹介ちゃんねる", title: "『走れ！クレアちゃん』パーツを集めながら走り、乗り物を組み立てて乗るランゲーム - 面白いゲーム情報 iOS,Android" },
   { id: "ZdF7rw3Yzig", work: "garden-hunt", channel: "狐森シオン", title: "【狐森シオン】ガーデンハント" },

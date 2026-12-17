@@ -252,7 +252,9 @@
       for (var k = 0; k < (w.specs || []).length; k++) if (w.specs[k][0] === label) return w.specs[k];
       return null;
     }).filter(Boolean).slice(0, 3);
-    var visual = '<img src="' + esc(w.image) + '" alt="' + (w.secret ? esc(w.imageAlt || '') : '') + '" loading="lazy" decoding="async" width="1280" height="720">' +
+    var visual = (w.image
+        ? '<img src="' + esc(w.image) + '" alt="' + (w.secret ? esc(w.imageAlt || '') : '') + '" loading="lazy" decoding="async" width="1280" height="720">'
+        : '<span class="thumb-fallback"><img src="assets/img/logo/mark.svg" alt="" width="888" height="580"></span>') +
       '<span class="work-card__status">' + esc(w.statusLabel) + '</span>' +
       (w.badge ? '<span class="work-card__badge">' + esc(w.badge) + '</span>' : '');
     return '<article class="card work-card c-' + esc(w.color) + (w.secret ? ' is-secret' : '') + ' reveal" style="--delay:' + (i % 2 * 0.08) + 's">' +

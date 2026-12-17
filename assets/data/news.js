@@ -40,6 +40,36 @@ window.CC_NEWS_CATEGORIES = {
 
 window.CC_NEWS = [
   {
+    id: "2026-11-21-weplay",
+    date: "2026-11-21",
+    category: "event",
+    title: "中国・上海「WePlay Expo 2026」に『ガーデンハント』を出展しました！",
+    image: "assets/img/news/2026-11-21-weplay.webp",
+    imageAlt: "WePlay Expo 2026 の『ガーデンハント』試遊ブースで、来場者がゲームを遊んでいる様子",
+    work: "garden-hunt",
+    body: `
+2026年11月21日（土）・22日（日）に中国・上海で開催された、中国最大級のゲーム展示イベント「WePlay Expo 2026」に、『ガーデンハント』を出展しました！🎉
+『ガーデンハント』にとって、初めての海外出展です✨
+
+- 会期：2026年11月21日（土）・22日（日）
+- 会場：国家会展中心（上海）
+- 東京・渋谷の「404 Not Found」のセレクションに選んでいただき、出展が実現しました
+
+![『ガーデンハント』の展示パネルと、試遊台に並ぶ来場者](assets/img/news/2026-11-21-weplay-booth.webp)
+
+![多くの来場者でにぎわう WePlay Expo 2026 の会場](assets/img/news/2026-11-21-weplay-venue.webp)
+
+会場では本当にたくさんの方に遊んでいただき、国や言語を越えて『ガーデンハント』を楽しんでくださる姿を、目の前で見ることができました！
+遊びに来てくださった皆様、本当にありがとうございました！
+
+くわしい出展レポートは、代表カミエナのポートフォリオでも公開予定です♪
+`,
+    links: [
+      { label: "出展レポート（Steam）", url: "https://store.steampowered.com/news/app/3820430/view/672886171588625971?l=japanese" },
+      { label: "カミエナのポートフォリオ", url: "https://kamiena.github.io/portfolio/" },
+    ],
+  },
+  {
     id: "2026-11-08-c109",
     date: "2026-11-08",
     category: "event",
