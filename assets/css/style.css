@@ -676,6 +676,10 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 calc(var(--edge) + 4px
 .mini-work__title { font-weight: 800; font-size: 17px; }
 .mini-work__genre { font-size: 12.5px; color: var(--muted); font-weight: 700; }
 .mini-work .btn-row { margin-top: 10px; }
+.mini-work__media { display: grid; gap: 4px; }
+/* 開発中の画像などの注記（画像のすぐ下・右寄せ） */
+.img-note { font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--muted); letter-spacing: .03em; text-align: right; }
+.work-card > .img-note { padding: 7px 16px 0; }
 
 /* ---------- Works ---------- */
 .works-grid { display: grid; gap: 54px 28px; grid-template-columns: minmax(0, 1fr); }

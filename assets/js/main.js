@@ -242,12 +242,15 @@
     });
     return html;
   }
+  // 開発中の画像などに付ける「※〜」の注記（works.js の imageNote）
+  function imageNote(w) { return w.image && w.imageNote ? '<p class="img-note">※' + esc(w.imageNote) + '</p>' : ''; }
   function miniWork(w) {
     // 画像がまだない作品（開発中）はロゴを出し、公式サイトがなければリンクにしない
     var img = w.image ? '<img src="' + esc(w.image) + '" alt="" loading="lazy">'
       : '<span class="thumb-fallback"><img src="assets/img/logo/mark.svg" alt="" width="888" height="580"></span>';
-    return '<div class="card mini-work">' +
-      (w.site ? '<a class="mini-work__img" ' + linkAttrs(w.site) + ' tabindex="-1" aria-hidden="true">' + img + '</a>' : '<div class="mini-work__img" aria-hidden="true">' + img + '</div>') +
+    var media = w.site ? '<a class="mini-work__img" ' + linkAttrs(w.site) + ' tabindex="-1" aria-hidden="true">' + img + '</a>' : '<div class="mini-work__img" aria-hidden="true">' + img + '</div>';
+    if (w.image && w.imageNote) media = '<div class="mini-work__media">' + media + imageNote(w) + '</div>';
+    return '<div class="card mini-work">' + media +
       '<div><p class="mini-work__genre">' + esc(w.genre) + '</p><p class="mini-work__title">' + esc(w.title) + '</p>' +
       '<div class="btn-row">' + workLinkButtons(w, true) + '</div></div></div>';
   }
@@ -264,6 +267,7 @@
     return '<article class="card work-card c-' + esc(w.color) + (w.secret ? ' is-secret' : '') + ' reveal" style="--delay:' + (i % 2 * 0.08) + 's">' +
       (w.site ? '<a class="work-card__visual' + (w.image ? '' : ' is-noimg') + '" ' + linkAttrs(w.site) + ' tabindex="-1" aria-hidden="true">' + visual + '</a>'
         : '<div class="work-card__visual' + (w.image ? '' : ' is-noimg') + '">' + visual + '</div>') +
+      imageNote(w) +
       '<div class="work-card__body">' +
       '<p class="work-card__genre">' + esc(w.genre) + '</p>' +
       '<h3 class="work-card__title">' + (w.site ? '<a ' + linkAttrs(w.site) + '>' + esc(w.title) + '<span class="visually-hidden">（公式サイトを開く）</span></a>' : '<span>' + esc(w.title) + '</span>') +
