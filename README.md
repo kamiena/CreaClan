@@ -3,7 +3,7 @@
 クレアクラン（CREA CLAN）公式サイトです。
 ビルド不要の静的サイト（HTML / CSS / JavaScript）なので、GitHub Pages にそのまま置いて公開できます。
 
-- 公開URL：https://kamiena.github.io/CreaClan/（`main` ブランチの内容が公開されます）
+- 公開URL：https://creaclan.kamiena.com/（`main` ブランチの内容が公開されます）
 - デザイン：白ベース × ロゴの積み木カラー（オレンジ・ピンク・水色・ミント・クリーム）。見出しはアルファベットの積み木、フッターは積み木の街並み。
 
 ## ページ構成
@@ -120,21 +120,21 @@ python3 -m http.server 8000
 ## 公開（GitHub Pages）
 
 GitHub Pages で公開しています（**Settings → Pages**：Deploy from a branch、`main` / `/ (root)`）。
-`main` ブランチに変更が入ると、数分で https://kamiena.github.io/CreaClan/ に反映されます。
+`main` ブランチに変更が入ると、数分で https://creaclan.kamiena.com/ に反映されます。
 Claude の作業ブランチ（`claude/…`）に入れただけでは公開されないので、`main` に反映するのを忘れずに。
 
 **公開後にやること（旧サイトからの切り替え）**
 
 - 公式X（@creaclan_game）のプロフィールのWebサイト欄を新しいURLに変更
 - 各作品サイト（ガーデンハント・走れ！クレアちゃん・トラップス）やポートフォリオにある「クレアクラン公式HP」のリンク（`sites.google.com/view/creaclan`）を新しいURLに変更
-  - 『走れ！クレアちゃん』サイトの「配信ガイドラインを見る」は `https://kamiena.github.io/CreaClan/#guideline` へ
+  - 『走れ！クレアちゃん』サイトの「配信ガイドラインを見る」は `https://creaclan.kamiena.com/#guideline` へ
 - 旧サイト（Google サイト）のトップに、新しいサイトへの案内を載せる
-- Google Search Console に `https://kamiena.github.io/CreaClan/sitemap.xml` を送信すると、検索に出やすくなります
+- Google Search Console に `https://creaclan.kamiena.com/sitemap.xml` を送信すると、検索に出やすくなります
 
-**独自ドメインなど別のURLで公開する場合**は、次の4か所の `https://kamiena.github.io/CreaClan/` を書き換えてください。
+**独自ドメインなど別のURLで公開する場合**は、次の4か所の `https://creaclan.kamiena.com/` を書き換えてください。
 
 - `index.html` の `canonical` / `og:url` / `og:image` / JSON-LD（と転送用ページの `canonical`）
-- `404.html` の `<base href="/CreaClan/">`（サイトの場所。独自ドメインの直下なら `/`）
+- `404.html` の `<base href="/">`（サイトの場所。いまは独自ドメインの直下なので `/`）
 - `tools/check-data.mjs` の `BASE`
 - `sitemap.xml`（`node tools/check-data.mjs` で作り直されます）
 
@@ -142,12 +142,12 @@ Claude の作業ブランチ（`claude/…`）に入れただけでは公開さ�
 
 - `index.html` の `<head>` に、検索向けの情報が入っています。
   - `title` / `description`：検索結果に出るタイトルと説明文
-  - `canonical`：正式な URL（`https://kamiena.github.io/CreaClan/`）
+  - `canonical`：正式な URL（`https://creaclan.kamiena.com/`）
   - `application/ld+json`：Google 向けのサイト情報（サークル・公式アカウント・作品）。作品が増えたら、ここにも足してください
 - `sitemap.xml` は `node tools/check-data.mjs` で自動更新されます。
-- Google Search Console（https://search.google.com/search-console）に、URL プレフィックス `https://kamiena.github.io/CreaClan/` で登録して使います。
+- Google Search Console（https://search.google.com/search-console）に、URL プレフィックス `https://creaclan.kamiena.com/` で登録して使います。
   - 所有権の確認は「HTML タグ」の方法で、`<meta name="google-site-verification" …>` を `index.html` の `<head>` に入れます（消すと確認が外れるので残しておく）
-  - サイトマップは `https://kamiena.github.io/CreaClan/sitemap.xml` を送信します
+  - サイトマップは `https://creaclan.kamiena.com/sitemap.xml` を送信します
 - 旧サイト（Google サイト）は「移転しました」のページだけにして、「検索エンジンに表示しないようにリクエスト」をオンにしています（オフに戻さない）。
 
 ## 更新するときの注意

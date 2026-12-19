@@ -16,7 +16,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = 'https://kamiena.github.io/CreaClan/';
+const BASE = 'https://creaclan.kamiena.com/';
 const COLORS = ['orange', 'pink', 'sky', 'mint', 'yellow'];
 const errors = [];
 const warnings = [];

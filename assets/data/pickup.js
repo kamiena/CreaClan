@@ -16,7 +16,7 @@ window.CC_PICKUP = [
     alt: "『ガーデンハント』キービジュアル",
     label: "好評配信中",
     title: "『ガーデンハント』Steamにて好評配信中！",
-    url: "https://kamiena.github.io/GardenHunt/",
+    url: "https://gardenhunt.kamiena.com/",
     color: "mint",
   },
   {
@@ -32,7 +32,7 @@ window.CC_PICKUP = [
     alt: "『トラップス』キービジュアル",
     label: "開発中",
     title: "新作カードゲーム『トラップス』開発中！",
-    url: "https://kamiena.github.io/Traps/",
+    url: "https://traps.kamiena.com/",
     color: "orange",
   },
   {
@@ -40,7 +40,7 @@ window.CC_PICKUP = [
     alt: "祝！30,000DL『走れ！クレアちゃん』",
     label: "無料配信中",
     title: "『走れ！クレアちゃん』30,000ダウンロード突破！（現在 36,000DL）",
-    url: "https://kamiena.github.io/CreaRun/",
+    url: "https://crearun.kamiena.com/",
     color: "orange",
   },
   {

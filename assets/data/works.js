@@ -32,7 +32,7 @@ window.CC_WORKS = [
     image: "assets/img/works/crea-run/kv.webp",
     imageAlt: "『走れ！クレアちゃん』キービジュアル。積み木のロケットにまたがるクレアちゃん",
     logo: "assets/img/works/crea-run/logo.webp",
-    site: "https://kamiena.github.io/CreaRun/",
+    site: "https://crearun.kamiena.com/",
     tags: ["積み木クラフト"],
     specs: [
       ["ジャンル", "ラン＆ジャンプ＆クラフトのアクションゲーム"],
@@ -68,7 +68,7 @@ window.CC_WORKS = [
     image: "assets/img/works/garden-hunt/kv.webp",
     imageAlt: "『ガーデンハント』キービジュアル。黄色いコートを着たナメツムリの少女メイナと、青いスライム、紫のスライム",
     logo: "assets/img/works/garden-hunt/logo.webp",
-    site: "https://kamiena.github.io/GardenHunt/",
+    site: "https://gardenhunt.kamiena.com/",
     tags: ["9言語対応", "日本語フルボイス"],
     specs: [
       ["ジャンル", "ドットイート風 ヌメヌメ×おにごっこアクション"],
@@ -106,7 +106,7 @@ window.CC_WORKS = [
     image: "assets/img/works/traps/kv.webp",
     imageAlt: "『トラップス』キービジュアル。クマの着ぐるみを着たクマチと、ハチミツのツボ",
     logo: "assets/img/works/traps/logo.webp",
-    site: "https://kamiena.github.io/Traps/",
+    site: "https://traps.kamiena.com/",
     tags: ["アナログゲーム", "心理戦"],
     specs: [
       ["ジャンル", "カードゲーム（アナログゲーム）"],

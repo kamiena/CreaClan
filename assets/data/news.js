@@ -4,7 +4,7 @@
    ▼ ニュースの追加のしかた
      下の CC_NEWS の「[」のすぐ下に、{ … }, のかたまりを1つ足すだけです。
      トップページの「NEWS」に自動で反映されます（並び順は日付の新しい順。はじめは新しい6件を表示）。
-     タイトルを押すと、その場で本文が開きます。各ニュースは https://kamiena.github.io/CreaClan/#news-<id> で直接開けます。
+     タイトルを押すと、その場で本文が開きます。各ニュースは https://creaclan.kamiena.com/#news-<id> で直接開けます。
 
      {
        id: "2026-10-20-sample",        // ニュースの名前（URLの #news-<id> になる。半角英数字とハイフン。ほかと重ならないように）
@@ -66,7 +66,7 @@ window.CC_NEWS = [
 `,
     links: [
       { label: "出展レポート（Steam）", url: "https://store.steampowered.com/news/app/3820430/view/672886171588625971?l=japanese" },
-      { label: "カミエナのポートフォリオ", url: "https://kamiena.github.io/portfolio/" },
+      { label: "カミエナのポートフォリオ", url: "https://kamiena.com/" },
     ],
   },
   {
@@ -348,7 +348,7 @@ Made in Heaven様にご協力いただき、制作を進めています。完成
 - 対応言語：日本語（フル音声＋字幕）、英語・フランス語・イタリア語・ドイツ語・スペイン語・中国語（簡体字／繁体字）・韓国語（字幕）
 `,
     links: [
-      { label: "『ガーデンハント』公式サイト", url: "https://kamiena.github.io/GardenHunt/" },
+      { label: "『ガーデンハント』公式サイト", url: "https://gardenhunt.kamiena.com/" },
       { label: "Steamストアページ", url: "https://store.steampowered.com/app/3820430/" },
     ],
   },
@@ -823,7 +823,7 @@ We plan to have a prototype of our new work and new merchandise, so please come 
     body: `
 PRODUCTページに、「走れ！クレアちゃん」を追加しました！
 
-※現在は、[『走れ！クレアちゃん』公式サイト](https://kamiena.github.io/CreaRun/)で作品の情報をご覧いただけます。
+※現在は、[『走れ！クレアちゃん』公式サイト](https://crearun.kamiena.com/)で作品の情報をご覧いただけます。
 `,
   },
   {
