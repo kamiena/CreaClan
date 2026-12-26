@@ -40,11 +40,12 @@
     .c-sky    { --c: var(--sky);    --c-light: var(--sky-light);    --c-soft: var(--sky-soft);    --c-text: var(--sky-text);    --c-deep: #45b8cc; }
     .c-mint   { --c: var(--mint);   --c-light: var(--mint-light);   --c-soft: var(--mint-soft);   --c-text: var(--mint-text);   --c-deep: #57a389; }
     .c-yellow { --c: var(--yellow); --c-light: var(--yellow);       --c-soft: var(--yellow-soft); --c-text: var(--yellow-text); --c-deep: #eebb4d; }
+    .c-white  { --c: #fff; --c-deep: #ffd2ab; }
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0; min-width: 320px;
-      background: var(--cream); color: var(--brown);
+      background: var(--orange); color: var(--brown);
       font-family: var(--font-body); font-weight: 500; line-height: 1.6;
       overflow-wrap: anywhere;
     }
@@ -54,8 +55,7 @@
     .bar {
       position: sticky; top: 0; z-index: 5;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 8px 14px; background: rgba(255, 250, 243, .94);
-      backdrop-filter: blur(6px);
+      padding: 8px 14px; background: var(--cream);
     }
     /* 積み木カラーのライン（公式サイトのヘッダーと同じ） */
     .bar::after {
@@ -63,33 +63,51 @@
       background: repeating-linear-gradient(90deg, var(--orange) 0 56px, var(--pink) 56px 112px, var(--sky) 112px 168px, var(--mint) 168px 224px, var(--yellow) 224px 280px);
     }
 
-    /* ---- 背景：クリーム色の水玉＋やわらかい色の丸＋ふわふわ動く積み木（画面に固定。文字や商品より後ろ） ---- */
-    .bg {
-      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    /* ---- 背景：オレンジ（ロゴやクレアのリボンの色）＋ななめに流れる水玉＋ゆっくりふくらむ丸＋はずむ積み木
+       画面に固定して、見出し・カードより後ろに置く（飾りが文字や商品の上を通らない）。動かすのは transform だけ（軽くするため） ---- */
+    .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--orange); }
+    .bg::before {
+      content: ""; position: absolute; z-index: 1; top: -48px; left: -48px; right: 0; bottom: 0;
       background:
-        radial-gradient(circle at 6% 20%, var(--pink-soft) 0 110px, transparent 111px),
-        radial-gradient(circle at 97% 10%, var(--sky-soft) 0 140px, transparent 141px),
-        radial-gradient(circle at 94% 70%, var(--mint-soft) 0 120px, transparent 121px),
-        radial-gradient(circle at 3% 90%, var(--yellow-soft) 0 130px, transparent 131px),
-        radial-gradient(circle, rgba(95, 66, 62, .08) 1.6px, transparent 2px) 0 0 / 26px 26px,
-        var(--cream);
+        radial-gradient(circle, rgba(255, 255, 255, .28) 3.5px, transparent 4px) 0 0 / 48px 48px,
+        radial-gradient(circle, rgba(255, 255, 255, .15) 2.5px, transparent 3px) 24px 24px / 48px 48px;
+      animation: flow 6s linear infinite; will-change: transform;
     }
+    @keyframes flow { to { transform: translate(48px, 48px); } }
+    .blob {
+      position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+      margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; background: var(--b);
+      animation: breathe 7s ease-in-out infinite alternate; animation-delay: var(--d, 0s); will-change: transform;
+    }
+    @keyframes breathe { to { transform: scale(1.18); } }
     .blk {
       --k: 1;
-      position: absolute; left: var(--x); top: var(--y);
+      position: absolute; z-index: 2; left: var(--x); top: var(--y);
       width: calc(var(--s) * var(--k)); height: calc(var(--s) * var(--k));
       background: var(--c); transform: rotate(var(--r, 0deg));
-      animation: bob 6s ease-in-out infinite; animation-delay: var(--d, 0s); will-change: transform;
+      animation: bob var(--t, 6s) ease-in-out infinite; animation-delay: var(--d, 0s); will-change: transform;
     }
-    @media (min-width: 1000px) { .blk { --k: 1.7; } }
+    @media (min-width: 1000px) { .blk { --k: 1.8; } }
     .blk.is-cube { border-radius: 22%; box-shadow: inset 0 calc(var(--s) * var(--k) * -.14) 0 var(--c-deep), inset 0 calc(var(--s) * var(--k) * .1) 0 rgba(255, 255, 255, .35); }
     .blk.is-ball { border-radius: 50%; box-shadow: inset calc(var(--s) * var(--k) * -.12) calc(var(--s) * var(--k) * -.14) 0 var(--c-deep), inset calc(var(--s) * var(--k) * .1) calc(var(--s) * var(--k) * .1) 0 rgba(255, 255, 255, .45); }
     .blk.is-tri { clip-path: polygon(50% 4%, 98% 92%, 2% 92%); }
     .blk.is-star { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
     .blk.is-arch { border-radius: 50% 50% 8% 8% / 60% 60% 8% 8%; -webkit-mask: radial-gradient(circle at 50% 100%, transparent 28%, #000 29%); mask: radial-gradient(circle at 50% 100%, transparent 28%, #000 29%); }
+    .blk.is-spin { animation-name: spin; }
+    .blk.is-drift { animation-name: drift; }
     @keyframes bob {
       0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-      50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 8deg)); }
+      50% { transform: translateY(-28px) rotate(calc(var(--r, 0deg) + 20deg)); }
+    }
+    @keyframes spin {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-24px) rotate(180deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+      33% { transform: translate(18px, -26px) rotate(calc(var(--r, 0deg) + 18deg)); }
+      66% { transform: translate(-14px, -10px) rotate(calc(var(--r, 0deg) - 14deg)); }
     }
     .bar__logo img { width: auto; height: 36px; }
     .bar__home {
@@ -98,32 +116,70 @@
     }
 
     .wrap { width: min(100% - 24px, 1080px); margin: 0 auto; }
-    .head { padding: 22px 0 14px; text-align: center; }
-    .head__en {
-      display: block; font-family: var(--font-en); font-weight: 600; font-size: 17px;
-      letter-spacing: .14em; color: var(--orange-text);
+    /* 見出しと案内文は白い板の上に（オレンジの背景に負けないように） */
+    .head {
+      margin: 20px 0 0; padding: 18px 10px 14px; border-radius: 24px;
+      background: #fff; text-align: center; box-shadow: 0 6px 0 rgba(140, 45, 0, .28);
     }
-    .head__en span { display: inline-block; animation: hop-in .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i) * 60ms); }
-    @keyframes hop-in { from { opacity: 0; transform: translateY(10px); } }
-    .head__ja { margin: 2px 0 6px; font-size: clamp(24px, 6.4vw, 34px); font-weight: 800; letter-spacing: .06em; }
+    @media (min-width: 700px) { .head { max-width: 760px; margin: 28px auto 0; padding: 22px 28px 20px; } }
+    /* 「GOODS MENU」は公式サイトの見出しと同じ積み木の文字。最初に上から落ちてきて、そのあとときどき波のように跳ねる */
+    .head__en { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0 0 10px; font: 600 clamp(20px, 5.6vw, 26px)/1 var(--font-en); letter-spacing: .02em; }
+    .head__en .l {
+      display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; padding-bottom: .04em; border-radius: .22em;
+      background: var(--c); color: #fff;
+      text-shadow: 1.5px 0 var(--brown), -1.5px 0 var(--brown), 0 1.5px var(--brown), 0 -1.5px var(--brown), 1px 1px var(--brown), -1px -1px var(--brown), 1px -1px var(--brown), -1px 1px var(--brown), 0 2.5px 0 var(--brown);
+      box-shadow: inset 0 -.12em 0 var(--c-deep), inset 0 .07em 0 rgba(255, 255, 255, .4);
+      animation: drop .6s cubic-bezier(.3, 1.45, .55, 1) both, wave 4s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 70ms), calc(1.4s + var(--i) * 90ms);
+    }
+    .head__en .sp { width: .35em; }
+    @keyframes drop { 0% { opacity: 0; transform: translateY(-40px) rotate(20deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+    @keyframes wave {
+      0%, 55%, 100% { transform: none; }
+      63% { transform: translateY(-10px) rotate(-8deg); }
+      71% { transform: translateY(0) scale(1.08, .9); }
+      77% { transform: translateY(-3px); }
+      83% { transform: none; }
+    }
+    .head__ja { margin: 0 0 6px; font-size: clamp(24px, 6.4vw, 34px); font-weight: 800; line-height: 1.35; letter-spacing: .06em; }
     .head__ja span { display: inline-block; }
     .head__lead { margin: 0; font-size: 14px; color: var(--muted); }
+    .nb { display: inline-block; } /* 言葉の途中で折り返さない */
     .head__notice {
-      max-width: 640px; margin: 10px auto 0; padding: 8px 14px; border-radius: 12px;
+      max-width: 640px; margin: 10px auto 0; padding: 8px 12px; border-radius: 12px;
       background: var(--orange-soft); font-size: 13px; line-height: 1.7; text-align: left; word-break: auto-phrase;
     }
 
-    .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin: 20px 0 0; padding: 0; list-style: none; }
-    @media (min-width: 700px) { .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; } }
-    @media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 20px; } }
+    .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; margin: 30px 0 0; padding: 0; list-style: none; }
+    @media (min-width: 700px) { .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; margin-top: 36px; } }
+    @media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 20px; } }
 
     .item {
       position: relative; display: flex; flex-direction: column;
       border: 3px solid var(--c-light); border-radius: 18px; background: #fff;
-      box-shadow: 0 4px 0 var(--c-light);
-      animation: card-in .45s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(var(--i, 0) * 45ms);
+      box-shadow: 0 6px 0 rgba(140, 45, 0, .3);
+      transition: transform .35s cubic-bezier(.3, 1.8, .5, 1);
+      -webkit-tap-highlight-color: transparent;
     }
-    @keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+    @media (hover: none) { .item { cursor: pointer; } } /* スマホで押したときの反応を出すため */
+    /* 画面に入ったら「ぽんっ」と出る（0.5秒ほど。値段はすぐ読める） */
+    .item.is-wait { opacity: 0; transform: translateY(30px) scale(.8); }
+    .item.is-pop { animation: pop .5s cubic-bezier(.2, .9, .3, 1) backwards; animation-delay: var(--pd, 0s); }
+    @keyframes pop {
+      0% { opacity: 0; transform: translateY(30px) scale(.8); }
+      55% { opacity: 1; transform: translateY(-6px) scale(1.04); }
+      78% { transform: translateY(1px) scale(.985); }
+      100% { transform: none; }
+    }
+    /* 押すと「ぷにっ」 */
+    .item.is-puni { animation: puni .45s ease-out; }
+    @keyframes puni {
+      0%, 100% { transform: none; }
+      25% { transform: scale(1.05, .93); }
+      50% { transform: scale(.96, 1.04); }
+      75% { transform: scale(1.02, .98); }
+    }
+    @media (hover: hover) { .item:hover { transform: translateY(-6px) rotate(-1deg); } }
     .item__img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 15px 15px 0 0; background: var(--c-soft); }
     .item__img > .bg { position: absolute; inset: -12%; background-size: cover; background-position: center; filter: blur(16px); opacity: .55; }
     .item__img > img { position: relative; width: 100%; height: 100%; object-fit: contain; }
@@ -135,8 +191,14 @@
       background: rgba(255, 255, 255, .92); font-size: 11px; font-weight: 700; color: var(--muted);
     }
     /* カードの左上のラベル（限定＝赤、NEW＝黄色）。絵にかぶらないよう、カードの上のふちに重ねる */
-    .item__badges { position: absolute; left: 6px; top: -12px; z-index: 2; display: flex; align-items: center; gap: 4px; animation: tag-hop 4s ease-in-out 1s infinite; }
-    @keyframes tag-hop { 0%, 84%, 100% { transform: none; } 89% { transform: translateY(-4px); } 94% { transform: none; } 97% { transform: translateY(-2px); } }
+    .item__badges { position: absolute; left: 6px; top: -12px; z-index: 2; display: flex; align-items: center; gap: 4px; transform-origin: left bottom; animation: tag-hop 2.6s ease-in-out infinite; animation-delay: calc(1s + var(--i, 0) * .25s); }
+    @keyframes tag-hop {
+      0%, 60%, 100% { transform: none; }
+      68% { transform: translateY(-9px) rotate(-4deg); }
+      76% { transform: translateY(0) scale(1.06, .9); }
+      82% { transform: translateY(-3px); }
+      88% { transform: none; }
+    }
     .item__badge {
       padding: 2px 11px;
       border: 2px solid #fff; border-radius: 999px; background: #e8002f; color: #fff;
@@ -164,7 +226,12 @@
     .item__price small { font-family: var(--font-body); font-size: 15px; font-weight: 800; }
     .item__price .each { margin-right: 3px; }
 
-    .foot { margin: 26px 0 0; padding: 0 0 36px; text-align: center; }
+    .wrap { padding-bottom: 40px; }
+    .foot {
+      margin: 36px 0 0; padding: 22px 14px 18px; border-radius: 24px;
+      background: #fff; text-align: center; box-shadow: 0 6px 0 rgba(140, 45, 0, .28);
+    }
+    @media (min-width: 700px) { .foot { max-width: 760px; margin: 44px auto 0; } }
     .foot__note { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
     .foot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .btn {
@@ -174,23 +241,31 @@
     }
     .btn--white { background: #fff; }
     .copy { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
-    .foot__mark { width: 64px; height: auto; margin: 26px auto 0; animation: bob 5s ease-in-out infinite; }
+    .foot__mark { width: 64px; height: auto; margin: 22px auto 0; animation: hop 2.4s ease-in-out infinite; }
+    @keyframes hop { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(-14px); } 80% { transform: translateY(0) scale(1.06, .92); } 86% { transform: translateY(-4px); } 92% { transform: none; } }
 
     /* 端末で「視差効果を減らす」（動きを減らす）にしている人には、動きを止める */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      .item.is-wait { opacity: 1; transform: none; }
     }
   </style>
   <script src="../assets/data/menu.js" defer></script>
 </head>
 <body>
   <div class="bg" aria-hidden="true">
-    <span class="blk is-cube c-sky"    style="--x:3%;--y:9%;--s:24px;--r:-14deg"></span>
-    <span class="blk is-star c-yellow" style="--x:90%;--y:8%;--s:24px;--r:-8deg;--d:-1s"></span>
-    <span class="blk is-ball c-pink"   style="--x:92%;--y:40%;--s:22px;--d:-2s"></span>
-    <span class="blk is-tri c-orange"  style="--x:3%;--y:58%;--s:26px;--r:12deg;--d:-3s"></span>
-    <span class="blk is-arch c-mint"   style="--x:5%;--y:84%;--s:26px;--r:6deg;--d:-4s"></span>
-    <span class="blk is-cube c-yellow" style="--x:89%;--y:86%;--s:22px;--r:18deg;--d:-5s"></span>
+    <span class="blob" style="--x:8%;--y:22%;--s:320px;--b:#ff8a30"></span>
+    <span class="blob" style="--x:97%;--y:52%;--s:400px;--b:#ff8a30;--d:-3s"></span>
+    <span class="blob" style="--x:14%;--y:95%;--s:360px;--b:#ff8124;--d:-5s"></span>
+    <span class="blk is-cube c-sky"             style="--x:3%;--y:13%;--s:34px;--r:-14deg;--t:5.5s"></span>
+    <span class="blk is-star c-yellow is-spin"  style="--x:90%;--y:9%;--s:36px;--t:9s;--d:-2s"></span>
+    <span class="blk is-ball c-pink is-drift"   style="--x:91%;--y:33%;--s:28px;--t:7s;--d:-1s"></span>
+    <span class="blk is-tri c-mint"             style="--x:2%;--y:39%;--s:34px;--r:12deg;--t:6s;--d:-3s"></span>
+    <span class="blk is-cube c-white is-drift"  style="--x:91%;--y:57%;--s:26px;--r:18deg;--t:8s;--d:-4s"></span>
+    <span class="blk is-arch c-yellow"          style="--x:3%;--y:64%;--s:32px;--r:6deg;--t:6.5s;--d:-2s"></span>
+    <span class="blk is-ball c-sky"             style="--x:90%;--y:79%;--s:30px;--t:5s;--d:-1.5s"></span>
+    <span class="blk is-star c-pink is-spin"    style="--x:4%;--y:88%;--s:30px;--t:10s;--d:-6s"></span>
+    <span class="blk is-cube c-mint is-drift"   style="--x:47%;--y:96%;--s:24px;--r:-20deg;--t:7.5s"></span>
   </div>
   <header class="bar">
     <a class="bar__logo" href="../"><img src="../assets/img/logo/logo-h-120.webp" srcset="../assets/img/logo/logo-h-120.webp 1x, ../assets/img/logo/logo-h-240.webp 2x" alt="クレアクラン（CREA CLAN）公式サイト" height="36"></a>
@@ -199,10 +274,10 @@
 
   <main class="wrap">
     <div class="head">
-      <span class="head__en" aria-label="GOODS MENU"><span aria-hidden="true" style="--i:0;color:var(--orange-text)">G</span><span aria-hidden="true" style="--i:1;color:var(--pink-text)">O</span><span aria-hidden="true" style="--i:2;color:var(--sky-text)">O</span><span aria-hidden="true" style="--i:3;color:var(--mint-text)">D</span><span aria-hidden="true" style="--i:4;color:var(--yellow-text)">S</span> <span aria-hidden="true" style="--i:5;color:var(--orange-text)">M</span><span aria-hidden="true" style="--i:6;color:var(--pink-text)">E</span><span aria-hidden="true" style="--i:7;color:var(--sky-text)">N</span><span aria-hidden="true" style="--i:8;color:var(--mint-text)">U</span></span>
+      <p class="head__en" role="img" aria-label="GOODS MENU"><span class="l c-orange" style="--i:0">G</span><span class="l c-pink" style="--i:1">O</span><span class="l c-sky" style="--i:2">O</span><span class="l c-mint" style="--i:3">D</span><span class="l c-yellow" style="--i:4">S</span><span class="sp"></span><span class="l c-orange" style="--i:5">M</span><span class="l c-pink" style="--i:6">E</span><span class="l c-sky" style="--i:7">N</span><span class="l c-mint" style="--i:8">U</span></p>
       <h1 class="head__ja"><span>グッズ一覧</span><span>（お品書き）</span></h1>
       <p class="head__lead">イベントで販売しているグッズとお値段です♪</p>
-      <p class="head__notice">※掲載している価格・内容は、基本的にイベント会場限定です。オンラインストアなどでは、プラットフォーム手数料や送料などが含まれるため、価格が変わることがあります。</p>
+      <p class="head__notice">※掲載している価格・内容は、基本的にイベント会場限定です。オンラインストアなどでは、<span class="nb">プラットフォーム手数料</span>や送料などが含まれるため、価格が変わることがあります。</p>
     </div>
 
     <ul class="menu" data-menu></ul>
@@ -253,6 +328,35 @@
         return "<li class='item c-" + colors[i % colors.length] + "' style='--i:" + i + "'>" + badge + img +
           "<div class='item__body'><h2 class='item__name'>" + esc(g.name) + "</h2>" + vars + price + "</div></li>";
       }).join("");
+
+      // カードが画面に入ったら「ぽんっ」と出す（「動きを減らす」設定の人や、古いブラウザでは最初から表示）
+      var cards = [].slice.call(list.children);
+      var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (!still && 'IntersectionObserver' in window) {
+        cards.forEach(function (c) { c.classList.add('is-wait'); });
+        var io = new IntersectionObserver(function (entries) {
+          var n = 0;
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            e.target.style.setProperty('--pd', Math.min(n++, 4) * 70 + 'ms');
+            e.target.classList.remove('is-wait');
+            e.target.classList.add('is-pop');
+          });
+        }, { threshold: 0.12 });
+        cards.forEach(function (c) { io.observe(c); });
+      }
+      list.addEventListener('animationend', function (e) {
+        if (e.target.classList.contains('item')) e.target.classList.remove('is-pop', 'is-puni');
+      });
+      // カードを押すと「ぷにっ」
+      list.addEventListener('click', function (e) {
+        var c = e.target.closest ? e.target.closest('.item') : null;
+        if (!c || still) return;
+        c.classList.remove('is-pop', 'is-puni');
+        void c.offsetWidth;
+        c.classList.add('is-puni');
+      });
     });
   </script>
 </body>
