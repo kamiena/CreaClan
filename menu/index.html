@@ -71,7 +71,12 @@
       letter-spacing: .14em; color: var(--orange-text);
     }
     .head__ja { margin: 2px 0 6px; font-size: clamp(24px, 6.4vw, 34px); font-weight: 800; letter-spacing: .06em; }
+    .head__ja span { display: inline-block; }
     .head__lead { margin: 0; font-size: 14px; color: var(--muted); }
+    .head__notice {
+      max-width: 640px; margin: 10px auto 0; padding: 8px 14px; border-radius: 12px;
+      background: var(--orange-soft); font-size: 13px; line-height: 1.7; text-align: left; word-break: auto-phrase;
+    }
 
     .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
     @media (min-width: 700px) { .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
@@ -139,8 +144,9 @@
   <main class="wrap">
     <div class="head">
       <span class="head__en">GOODS MENU</span>
-      <h1 class="head__ja">グッズ一覧</h1>
+      <h1 class="head__ja"><span>グッズ一覧</span><span>（お品書き）</span></h1>
       <p class="head__lead">イベントで販売しているグッズとお値段です♪</p>
+      <p class="head__notice">※掲載している価格・内容は、基本的にイベント会場限定です。オンラインストアなどでは、プラットフォーム手数料や送料などが含まれるため、価格が変わることがあります。</p>
     </div>
 
     <ul class="menu" data-menu></ul>
