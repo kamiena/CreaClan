@@ -35,11 +35,11 @@
       --font-body: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Meiryo", sans-serif;
       --font-en: "Fredoka", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
     }
-    .c-orange { --c: var(--orange); --c-light: var(--orange-light); --c-soft: var(--orange-soft); --c-text: var(--orange-text); }
-    .c-pink   { --c: var(--pink);   --c-light: var(--pink-light);   --c-soft: var(--pink-soft);   --c-text: var(--pink-text); }
-    .c-sky    { --c: var(--sky);    --c-light: var(--sky-light);    --c-soft: var(--sky-soft);    --c-text: var(--sky-text); }
-    .c-mint   { --c: var(--mint);   --c-light: var(--mint-light);   --c-soft: var(--mint-soft);   --c-text: var(--mint-text); }
-    .c-yellow { --c: var(--yellow); --c-light: var(--yellow);       --c-soft: var(--yellow-soft); --c-text: var(--yellow-text); }
+    .c-orange { --c: var(--orange); --c-light: var(--orange-light); --c-soft: var(--orange-soft); --c-text: var(--orange-text); --c-deep: #d95a00; }
+    .c-pink   { --c: var(--pink);   --c-light: var(--pink-light);   --c-soft: var(--pink-soft);   --c-text: var(--pink-text);   --c-deep: #e9787d; }
+    .c-sky    { --c: var(--sky);    --c-light: var(--sky-light);    --c-soft: var(--sky-soft);    --c-text: var(--sky-text);    --c-deep: #45b8cc; }
+    .c-mint   { --c: var(--mint);   --c-light: var(--mint-light);   --c-soft: var(--mint-soft);   --c-text: var(--mint-text);   --c-deep: #57a389; }
+    .c-yellow { --c: var(--yellow); --c-light: var(--yellow);       --c-soft: var(--yellow-soft); --c-text: var(--yellow-text); --c-deep: #eebb4d; }
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
@@ -55,8 +55,41 @@
       position: sticky; top: 0; z-index: 5;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 8px 14px; background: rgba(255, 250, 243, .94);
-      border-bottom: 3px solid var(--orange-light);
       backdrop-filter: blur(6px);
+    }
+    /* 積み木カラーのライン（公式サイトのヘッダーと同じ） */
+    .bar::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 5px;
+      background: repeating-linear-gradient(90deg, var(--orange) 0 56px, var(--pink) 56px 112px, var(--sky) 112px 168px, var(--mint) 168px 224px, var(--yellow) 224px 280px);
+    }
+
+    /* ---- 背景：クリーム色の水玉＋やわらかい色の丸＋ふわふわ動く積み木（画面に固定。文字や商品より後ろ） ---- */
+    .bg {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(circle at 6% 20%, var(--pink-soft) 0 110px, transparent 111px),
+        radial-gradient(circle at 97% 10%, var(--sky-soft) 0 140px, transparent 141px),
+        radial-gradient(circle at 94% 70%, var(--mint-soft) 0 120px, transparent 121px),
+        radial-gradient(circle at 3% 90%, var(--yellow-soft) 0 130px, transparent 131px),
+        radial-gradient(circle, rgba(95, 66, 62, .08) 1.6px, transparent 2px) 0 0 / 26px 26px,
+        var(--cream);
+    }
+    .blk {
+      --k: 1;
+      position: absolute; left: var(--x); top: var(--y);
+      width: calc(var(--s) * var(--k)); height: calc(var(--s) * var(--k));
+      background: var(--c); transform: rotate(var(--r, 0deg));
+      animation: bob 6s ease-in-out infinite; animation-delay: var(--d, 0s); will-change: transform;
+    }
+    @media (min-width: 1000px) { .blk { --k: 1.7; } }
+    .blk.is-cube { border-radius: 22%; box-shadow: inset 0 calc(var(--s) * var(--k) * -.14) 0 var(--c-deep), inset 0 calc(var(--s) * var(--k) * .1) 0 rgba(255, 255, 255, .35); }
+    .blk.is-ball { border-radius: 50%; box-shadow: inset calc(var(--s) * var(--k) * -.12) calc(var(--s) * var(--k) * -.14) 0 var(--c-deep), inset calc(var(--s) * var(--k) * .1) calc(var(--s) * var(--k) * .1) 0 rgba(255, 255, 255, .45); }
+    .blk.is-tri { clip-path: polygon(50% 4%, 98% 92%, 2% 92%); }
+    .blk.is-star { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+    .blk.is-arch { border-radius: 50% 50% 8% 8% / 60% 60% 8% 8%; -webkit-mask: radial-gradient(circle at 50% 100%, transparent 28%, #000 29%); mask: radial-gradient(circle at 50% 100%, transparent 28%, #000 29%); }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+      50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 8deg)); }
     }
     .bar__logo img { width: auto; height: 36px; }
     .bar__home {
@@ -67,9 +100,11 @@
     .wrap { width: min(100% - 24px, 1080px); margin: 0 auto; }
     .head { padding: 22px 0 14px; text-align: center; }
     .head__en {
-      display: block; font-family: var(--font-en); font-weight: 600; font-size: 15px;
+      display: block; font-family: var(--font-en); font-weight: 600; font-size: 17px;
       letter-spacing: .14em; color: var(--orange-text);
     }
+    .head__en span { display: inline-block; animation: hop-in .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i) * 60ms); }
+    @keyframes hop-in { from { opacity: 0; transform: translateY(10px); } }
     .head__ja { margin: 2px 0 6px; font-size: clamp(24px, 6.4vw, 34px); font-weight: 800; letter-spacing: .06em; }
     .head__ja span { display: inline-block; }
     .head__lead { margin: 0; font-size: 14px; color: var(--muted); }
@@ -86,7 +121,9 @@
       position: relative; display: flex; flex-direction: column;
       border: 3px solid var(--c-light); border-radius: 18px; background: #fff;
       box-shadow: 0 4px 0 var(--c-light);
+      animation: card-in .45s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(var(--i, 0) * 45ms);
     }
+    @keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
     .item__img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 15px 15px 0 0; background: var(--c-soft); }
     .item__img > .bg { position: absolute; inset: -12%; background-size: cover; background-position: center; filter: blur(16px); opacity: .55; }
     .item__img > img { position: relative; width: 100%; height: 100%; object-fit: contain; }
@@ -98,7 +135,8 @@
       background: rgba(255, 255, 255, .92); font-size: 11px; font-weight: 700; color: var(--muted);
     }
     /* カードの左上のラベル（限定＝赤、NEW＝黄色）。絵にかぶらないよう、カードの上のふちに重ねる */
-    .item__badges { position: absolute; left: 6px; top: -12px; z-index: 2; display: flex; align-items: center; gap: 4px; }
+    .item__badges { position: absolute; left: 6px; top: -12px; z-index: 2; display: flex; align-items: center; gap: 4px; animation: tag-hop 4s ease-in-out 1s infinite; }
+    @keyframes tag-hop { 0%, 84%, 100% { transform: none; } 89% { transform: translateY(-4px); } 94% { transform: none; } 97% { transform: translateY(-2px); } }
     .item__badge {
       padding: 2px 11px;
       border: 2px solid #fff; border-radius: 999px; background: #e8002f; color: #fff;
@@ -135,11 +173,25 @@
       font-weight: 800; font-size: 14.5px; text-decoration: none; letter-spacing: .04em;
     }
     .btn--white { background: #fff; }
-    .copy { margin: 22px 0 0; font-size: 12px; color: var(--muted); }
+    .copy { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+    .foot__mark { width: 64px; height: auto; margin: 26px auto 0; animation: bob 5s ease-in-out infinite; }
+
+    /* 端末で「視差効果を減らす」（動きを減らす）にしている人には、動きを止める */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
   <script src="../assets/data/menu.js" defer></script>
 </head>
 <body>
+  <div class="bg" aria-hidden="true">
+    <span class="blk is-cube c-sky"    style="--x:3%;--y:9%;--s:24px;--r:-14deg"></span>
+    <span class="blk is-star c-yellow" style="--x:90%;--y:8%;--s:24px;--r:-8deg;--d:-1s"></span>
+    <span class="blk is-ball c-pink"   style="--x:92%;--y:40%;--s:22px;--d:-2s"></span>
+    <span class="blk is-tri c-orange"  style="--x:3%;--y:58%;--s:26px;--r:12deg;--d:-3s"></span>
+    <span class="blk is-arch c-mint"   style="--x:5%;--y:84%;--s:26px;--r:6deg;--d:-4s"></span>
+    <span class="blk is-cube c-yellow" style="--x:89%;--y:86%;--s:22px;--r:18deg;--d:-5s"></span>
+  </div>
   <header class="bar">
     <a class="bar__logo" href="../"><img src="../assets/img/logo/logo-h-120.webp" srcset="../assets/img/logo/logo-h-120.webp 1x, ../assets/img/logo/logo-h-240.webp 2x" alt="クレアクラン（CREA CLAN）公式サイト" height="36"></a>
     <a class="bar__home" href="../">公式サイトへ</a>
@@ -147,7 +199,7 @@
 
   <main class="wrap">
     <div class="head">
-      <span class="head__en">GOODS MENU</span>
+      <span class="head__en" aria-label="GOODS MENU"><span aria-hidden="true" style="--i:0;color:var(--orange-text)">G</span><span aria-hidden="true" style="--i:1;color:var(--pink-text)">O</span><span aria-hidden="true" style="--i:2;color:var(--sky-text)">O</span><span aria-hidden="true" style="--i:3;color:var(--mint-text)">D</span><span aria-hidden="true" style="--i:4;color:var(--yellow-text)">S</span> <span aria-hidden="true" style="--i:5;color:var(--orange-text)">M</span><span aria-hidden="true" style="--i:6;color:var(--pink-text)">E</span><span aria-hidden="true" style="--i:7;color:var(--sky-text)">N</span><span aria-hidden="true" style="--i:8;color:var(--mint-text)">U</span></span>
       <h1 class="head__ja"><span>グッズ一覧</span><span>（お品書き）</span></h1>
       <p class="head__lead">イベントで販売しているグッズとお値段です♪</p>
       <p class="head__notice">※掲載している価格・内容は、基本的にイベント会場限定です。オンラインストアなどでは、プラットフォーム手数料や送料などが含まれるため、価格が変わることがあります。</p>
@@ -162,6 +214,7 @@
         <a class="btn c-pink" href="https://creaclan.booth.pm/" target="_blank" rel="noopener">公式BOOTHショップ</a>
         <a class="btn btn--white c-orange" href="../#goods">公式サイトのグッズ紹介</a>
       </div>
+      <img class="foot__mark" src="../assets/img/logo/mark.svg" alt="" width="64" height="64">
       <p class="copy">© クレアクラン（CREA CLAN）</p>
     </div>
   </main>
@@ -197,7 +250,7 @@
         var pnote = g.priceNote ? "<p class='item__pnote'>" + esc(g.priceNote) + "</p>" : "";
         var price = pnote + "<p class='item__price'>" + (g.each && variants.length !== 1 ? "<small class='each'>各</small>" : "") +
           "<b>" + Number(g.price).toLocaleString("ja-JP") + "</b><small>円</small></p>";
-        return "<li class='item c-" + colors[i % colors.length] + "'>" + badge + img +
+        return "<li class='item c-" + colors[i % colors.length] + "' style='--i:" + i + "'>" + badge + img +
           "<div class='item__body'><h2 class='item__name'>" + esc(g.name) + "</h2>" + vars + price + "</div></li>";
       }).join("");
     });
