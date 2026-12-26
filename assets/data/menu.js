@@ -22,12 +22,14 @@ window.CC_MENU = [
     image: "assets/img/goods/chibi-acsta.webp",
   },
   {
-    name: "クレア アクリルスタンド v2",
+    name: "クレア アクリルスタンド",
     price: 1500,
+    image: "assets/img/goods/crea-acsta-photo.webp",
   },
   {
     name: "クレア ミニアクキー",
     price: 300,
+    image: "assets/img/goods/crea-mini-akey.webp",
   },
   {
     name: "ひょっこり♪ キャラ缶バッチ",
@@ -66,6 +68,7 @@ window.CC_MENU = [
     name: "メイナ 3Dプリンター フィギュア",
     variants: ["中サイズ（7cm）"],
     price: 5500,
+    image: "assets/img/goods/figure.webp", // 小サイズと同じ見た目（カミエナさんに確認済み）
   },
 
   // ▼ 確認中のため、いまは表示していない商品（hidden を消すと表示されます）
