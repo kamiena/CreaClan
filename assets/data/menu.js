@@ -46,7 +46,7 @@ window.CC_MENU = [
     variants: ["クレア", { name: "メイナ", hidden: true }], // メイナは売り切れ（入荷したら hidden を消す）
     price: 300,
     each: true,
-    // image: "assets/img/goods/badge.webp", note: "画像はメイナ", ← メイナが入荷したら戻せます。クレアの写真が届いたら image に入れる
+    image: "assets/img/goods/badge-crea.webp", // メイナの画像は assets/img/goods/badge.webp（入荷して種類が2つに戻ったら note: "画像はクレア" を付ける）
   },
   {
     name: "クレア ホログラム缶バッチ",
