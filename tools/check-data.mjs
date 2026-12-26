@@ -129,12 +129,24 @@ CC_PICKUP.forEach((p, i) => {
   if (p.url && !exists(p.url)) err(where, `url の行き先 ${p.url} が見つかりません（ニュースなら "#news-ニュースのid"）`);
 });
 
+// イベント用のグッズ一覧（menu/）
+const { CC_MENU = [] } = load('assets/data/menu.js');
+CC_MENU.forEach((g, i) => {
+  const where = `menu.js #${i + 1}${g && g.name ? `（${g.name}）` : ''}`;
+  if (!g.name) err(where, 'name がありません');
+  if (!Number.isInteger(g.price) || g.price < 0) err(where, `price "${g.price}" は数字だけで書いてください（例 1000）`);
+  if (g.variants && !Array.isArray(g.variants)) err(where, 'variants は ["クレア", "メイナ"] のように書いてください');
+  if (g.image && !exists(g.image)) err(where, `画像 ${g.image} が見つかりません`);
+});
+
 /* ---------- 各ページの画像・リンク ---------- */
-const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const pages = [...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')), 'menu/index.html'];
 pages.forEach((file) => {
   const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const dir = path.posix.dirname(file); // menu/index.html の中は「../assets/…」のように書く
   for (const m of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) {
     let url = m[1].replace(/&amp;/g, '&');
+    if (dir !== '.' && !/^(https?:)?\/\//.test(url) && !/^(#|\/|mailto:|tel:)/.test(url)) url = path.posix.join(dir, url);
     if (file !== 'index.html' && url.startsWith('#') && !url.startsWith('#i-')) {
       if (file === '404.html') url = './' + url; // 404 は <base> でトップページの場所を指定している
       else continue;

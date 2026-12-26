@@ -23,6 +23,7 @@
 4. 必要に応じて、ほかも更新する：
    - トップのスライド → `assets/data/pickup.js`（大きなお知らせのとき）
    - グッズ → `assets/data/goods.js`（`link` は BOOTH で買えるものだけ。イベント販売のものは付けない）
+   - イベント用のグッズ一覧（お値段つき。https://creaclan.kamiena.com/menu/ ）→ `assets/data/menu.js`（ここだけは例外の別ページ。会場でスマホで見てもらう用）
    - 「これまでのあゆみ」→ `index.html` の HISTORY（`id="history"`。年表。月単位）
    - 数字（DL数・登録者数など）→ `works.js` の `badge`、`pickup.js`、`index.html` の CONTENTS のバッジ
    - 作品の情報（価格・配信日・状態など）→ `assets/data/works.js`（並び順はリリース順。新作は下に足す）

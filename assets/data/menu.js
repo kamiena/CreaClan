@@ -1,0 +1,74 @@
+/* ==========================================================================
+   イベント用のグッズ一覧（メニュー表）  →  https://creaclan.kamiena.com/menu/
+
+   ▼ 会場のお客さんがスマホで見るページです。上から順に表示されます。
+   ▼ 商品を足すときは { … } を1つ足してください。
+     name     … 商品名
+     variants … 種類やサイズ（あれば。小さな札で表示）
+     price    … 値段（数字だけ。1000 → 「1,000円」と表示）
+     each     … true にすると値段の前に「各」が付きます（種類ごとの値段のとき）
+     image    … 画像（assets/img/goods/ など）。まだない商品は書かない → 「画像準備中」と表示
+     note     … 画像の下などに出す小さな補足（例「画像はメイナ」）
+   ▼ 一時的に出したくない商品は hidden: true にすると表示されません（売り切れ・確認中など）。
+   ▼ 在庫数は載せません。
+   ========================================================================== */
+
+window.CC_MENU = [
+  {
+    name: "ちびキャラ アクスタ",
+    variants: ["クレア", "メイナ", "クマチ"],
+    price: 1000,
+    each: true,
+    image: "assets/img/goods/chibi-acsta.webp",
+  },
+  {
+    name: "クレア アクリルスタンド v2",
+    price: 1500,
+  },
+  {
+    name: "クレア ミニアクキー",
+    price: 300,
+  },
+  {
+    name: "ひょっこり♪ キャラ缶バッチ",
+    variants: ["クレア", "メイナ"],
+    price: 300,
+    each: true,
+    image: "assets/img/goods/badge.webp",
+    note: "画像はメイナ",
+  },
+  {
+    name: "クレア ホログラム缶バッチ",
+    price: 400,
+    image: "assets/img/goods/holo-badge.webp",
+  },
+  {
+    name: "ゲーム機アクキー",
+    variants: ["ガーデンハント", "走れ！クレアちゃん", "ぶんまわしヒーロー"],
+    price: 700,
+    each: true,
+    image: "assets/img/goods/keychain.webp",
+    note: "画像はガーデンハント",
+  },
+  {
+    name: "ステッカー",
+    variants: ["ちんあなご", "ニシキアナゴ"],
+    price: 300,
+    each: true,
+    image: "assets/img/goods/sticker.webp",
+  },
+  {
+    name: "メイナのぬいぐるみ",
+    price: 6000,
+    image: "assets/img/goods/plush.webp",
+  },
+  {
+    name: "メイナ 3Dプリンター フィギュア",
+    variants: ["中サイズ（7cm）"],
+    price: 5500,
+  },
+
+  // ▼ 確認中のため、いまは表示していない商品（hidden を消すと表示されます）
+  { name: "メイナ 3Dプリンター フィギュア", variants: ["小サイズ（5cm）"], price: 2500, image: "assets/img/goods/figure.webp", hidden: true },
+  { name: "『ガーデンハント』パッケージ版", price: 500, hidden: true },
+];
