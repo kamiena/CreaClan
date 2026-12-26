@@ -78,16 +78,16 @@
       background: var(--orange-soft); font-size: 13px; line-height: 1.7; text-align: left; word-break: auto-phrase;
     }
 
-    .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
-    @media (min-width: 700px) { .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
-    @media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
+    .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+    @media (min-width: 700px) { .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; } }
+    @media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 20px; } }
 
     .item {
-      display: flex; flex-direction: column; overflow: hidden;
+      position: relative; display: flex; flex-direction: column;
       border: 3px solid var(--c-light); border-radius: 18px; background: #fff;
       box-shadow: 0 4px 0 var(--c-light);
     }
-    .item__img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--c-soft); }
+    .item__img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 15px 15px 0 0; background: var(--c-soft); }
     .item__img > .bg { position: absolute; inset: -12%; background-size: cover; background-position: center; filter: blur(16px); opacity: .55; }
     .item__img > img { position: relative; width: 100%; height: 100%; object-fit: contain; }
     .item__img.is-none { display: grid; place-content: center; justify-items: center; gap: 8px; }
@@ -97,11 +97,15 @@
       position: absolute; right: 6px; bottom: 6px; padding: 1px 8px; border-radius: 999px;
       background: rgba(255, 255, 255, .92); font-size: 11px; font-weight: 700; color: var(--muted);
     }
+    /* カードの左上のラベル（限定＝赤、NEW＝黄色）。絵にかぶらないよう、カードの上のふちに重ねる */
+    .item__badges { position: absolute; left: 6px; top: -12px; z-index: 2; display: flex; align-items: center; gap: 4px; }
     .item__badge {
-      position: absolute; left: 0; top: 10px; z-index: 1; padding: 5px 14px 5px 10px;
-      border: 2px solid #fff; border-left: 0; border-radius: 0 999px 999px 0; background: #e8002f; color: #fff;
-      font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: .1em; box-shadow: 0 3px 0 rgba(0, 0, 0, .2);
+      padding: 2px 11px;
+      border: 2px solid #fff; border-radius: 999px; background: #e8002f; color: #fff;
+      font-size: 14px; font-weight: 800; line-height: 1.4; letter-spacing: .1em; box-shadow: 0 3px 0 rgba(0, 0, 0, .2);
     }
+    .item__badge.is-new { background: #ffd23f; color: var(--brown); font-family: var(--font-en); font-weight: 600; letter-spacing: .08em; }
+    @media (min-width: 700px) { .item__badges { left: 10px; top: -14px; } .item__badge { padding: 3px 14px; font-size: 16px; } }
     .item__pnote {
       align-self: flex-end; margin: auto 0 -2px; padding: 2px 10px; border: 2px solid #e8002f; border-radius: 999px;
       background: #fff; color: #c4002a; font-size: 13px; font-weight: 800; letter-spacing: .06em; line-height: 1.5;
@@ -175,12 +179,16 @@
       function src(p) { return /^(https?:)?\/\//.test(p) || p.charAt(0) === '/' ? p : '../' + p; }
       // HTML の属性は ' で囲む（tools/check-data.mjs のリンク確認に引っかからないように）
       list.innerHTML = items.map(function (g, i) {
-        var badge = g.badge ? "<span class='item__badge'>" + esc(g.badge) + "</span>" : "";
+        // ラベル：badges: ["限定", "NEW"]（badge: "限定" の1つだけの書き方も可）
+        var labels = (g.badges || (g.badge ? [g.badge] : [])).filter(Boolean);
+        var badge = labels.length
+          ? "<span class='item__badges'>" + labels.map(function (b) { return "<span class='item__badge" + (/^new$/i.test(b) ? " is-new" : "") + "'>" + esc(b) + "</span>"; }).join("") + "</span>"
+          : "";
         var img = g.image
-          ? "<div class='item__img'>" + badge + "<span class='bg' style=\"background-image:url('" + esc(src(g.image)) + "')\" aria-hidden='true'></span>" +
+          ? "<div class='item__img'><span class='bg' style=\"background-image:url('" + esc(src(g.image)) + "')\" aria-hidden='true'></span>" +
             "<img src='" + esc(src(g.image)) + "' alt='" + esc(g.name) + "' loading='" + (i < 4 ? "eager" : "lazy") + "' decoding='async' width='360' height='360'>" +
             (g.note ? "<span class='item__note'>" + esc(g.note) + "</span>" : "") + "</div>"
-          : "<div class='item__img is-none'>" + badge + "<img src='../assets/img/logo/mark.svg' alt='' width='80' height='80'><span>画像準備中</span></div>";
+          : "<div class='item__img is-none'><img src='../assets/img/logo/mark.svg' alt='' width='80' height='80'><span>画像準備中</span></div>";
         // 種類：{ name: "メイナ", hidden: true } は売り切れなどで表示しない
         var variants = (g.variants || []).filter(function (v) { return v && !v.hidden; }).map(function (v) { return typeof v === "string" ? v : v.name; });
         var vars = variants.length
@@ -189,7 +197,7 @@
         var pnote = g.priceNote ? "<p class='item__pnote'>" + esc(g.priceNote) + "</p>" : "";
         var price = pnote + "<p class='item__price'>" + (g.each && variants.length !== 1 ? "<small class='each'>各</small>" : "") +
           "<b>" + Number(g.price).toLocaleString("ja-JP") + "</b><small>円</small></p>";
-        return "<li class='item c-" + colors[i % colors.length] + "'>" + img +
+        return "<li class='item c-" + colors[i % colors.length] + "'>" + badge + img +
           "<div class='item__body'><h2 class='item__name'>" + esc(g.name) + "</h2>" + vars + price + "</div></li>";
       }).join("");
     });

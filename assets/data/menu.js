@@ -9,7 +9,7 @@
      each     … true にすると値段の前に「各」が付きます（種類ごとの値段のとき）
      image    … 画像（assets/img/goods/ など）。まだない商品は書かない → 「画像準備中」と表示
      note     … 画像の右下に出す小さな補足（例「画像はメイナ」）
-     badge    … 画像の左上に出すラベル（例「数量限定」）
+     badges   … 画像の左上に出すラベル（例 ["限定", "NEW"]。「NEW」は黄色、それ以外は赤）
      priceNote … 値段の上に出す一言（いまは使っていません）
    ▼ 種類の一部だけ売り切れのときは、その種類を { name: "メイナ", hidden: true } にすると表示されません。
    ▼ 一時的に出したくない商品は hidden: true にすると表示されません（売り切れ・確認中など）。
@@ -21,7 +21,7 @@ window.CC_MENU = [
     name: "メイナのぬいぐるみ",
     price: 6000,
     image: "assets/img/goods/plush.webp",
-    badge: "数量限定",
+    badges: ["限定", "NEW"],
   },
   {
     name: "ちびキャラ アクスタ",
@@ -29,11 +29,13 @@ window.CC_MENU = [
     price: 1000,
     each: true,
     image: "assets/img/goods/chibi-acsta.webp",
+    badges: ["NEW"],
   },
   {
     name: "クレア アクリルスタンド",
     price: 1500,
     image: "assets/img/goods/crea-acsta-photo.webp",
+    badges: ["NEW"],
   },
   {
     name: "クレア ミニアクキー",
@@ -72,6 +74,7 @@ window.CC_MENU = [
     variants: ["中サイズ（7cm）"],
     price: 5500,
     image: "assets/img/goods/figure.webp", // 小サイズと同じ見た目（カミエナさんに確認済み）
+    badges: ["限定"],
   },
 
   // ▼ 確認中のため、いまは表示していない商品（hidden を消すと表示されます）
