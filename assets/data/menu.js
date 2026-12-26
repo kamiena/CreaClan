@@ -8,12 +8,22 @@
      price    … 値段（数字だけ。1000 → 「1,000円」と表示）
      each     … true にすると値段の前に「各」が付きます（種類ごとの値段のとき）
      image    … 画像（assets/img/goods/ など）。まだない商品は書かない → 「画像準備中」と表示
-     note     … 画像の下などに出す小さな補足（例「画像はメイナ」）
+     note     … 画像の右下に出す小さな補足（例「画像はメイナ」）
+     badge    … 画像の左上に出すラベル（例「限定」）
+     priceNote … 値段の上に出す一言（例「再販未定」）
+   ▼ 種類の一部だけ売り切れのときは、その種類を { name: "メイナ", hidden: true } にすると表示されません。
    ▼ 一時的に出したくない商品は hidden: true にすると表示されません（売り切れ・確認中など）。
    ▼ 在庫数は載せません。
    ========================================================================== */
 
 window.CC_MENU = [
+  {
+    name: "メイナのぬいぐるみ",
+    price: 6000,
+    image: "assets/img/goods/plush.webp",
+    badge: "限定",
+    priceNote: "再販未定",
+  },
   {
     name: "ちびキャラ アクスタ",
     variants: ["クレア", "メイナ", "クマチ"],
@@ -33,11 +43,10 @@ window.CC_MENU = [
   },
   {
     name: "ひょっこり♪ キャラ缶バッチ",
-    variants: ["クレア", "メイナ"],
+    variants: ["クレア", { name: "メイナ", hidden: true }], // メイナは売り切れ（入荷したら hidden を消す）
     price: 300,
     each: true,
-    image: "assets/img/goods/badge.webp",
-    note: "画像はメイナ",
+    // image: "assets/img/goods/badge.webp", note: "画像はメイナ", ← メイナが入荷したら戻せます。クレアの写真が届いたら image に入れる
   },
   {
     name: "クレア ホログラム缶バッチ",
@@ -46,11 +55,11 @@ window.CC_MENU = [
   },
   {
     name: "ゲーム機アクキー",
-    variants: ["ガーデンハント", "走れ！クレアちゃん", "ぶんまわしヒーロー"],
+    variants: [{ name: "ガーデンハント", hidden: true }, "走れ！クレアちゃん", "ぶんまわしヒーロー"], // ガーデンハントは売り切れ（入荷したら hidden を消す）
     price: 700,
     each: true,
-    image: "assets/img/goods/keychain.webp",
-    note: "画像はガーデンハント",
+    image: "assets/img/goods/keychain-crearun.webp", // 2025年11月のイベント会場の写真から切り出し（ガーデンハントの画像は assets/img/goods/keychain.webp）
+    note: "画像は走れ！クレアちゃん",
   },
   {
     name: "ステッカー",
@@ -58,11 +67,6 @@ window.CC_MENU = [
     price: 300,
     each: true,
     image: "assets/img/goods/sticker.webp",
-  },
-  {
-    name: "メイナのぬいぐるみ",
-    price: 6000,
-    image: "assets/img/goods/plush.webp",
   },
   {
     name: "メイナ 3Dプリンター フィギュア",

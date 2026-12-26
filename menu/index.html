@@ -92,6 +92,16 @@
       position: absolute; right: 6px; bottom: 6px; padding: 1px 8px; border-radius: 999px;
       background: rgba(255, 255, 255, .92); font-size: 11px; font-weight: 700; color: var(--muted);
     }
+    .item__badge {
+      position: absolute; left: 0; top: 10px; z-index: 1; padding: 4px 12px 4px 10px;
+      border-radius: 0 999px 999px 0; background: #e8002f; color: #fff;
+      font-size: 15px; font-weight: 800; letter-spacing: .12em; box-shadow: 0 2px 0 rgba(0, 0, 0, .18);
+    }
+    .item__pnote {
+      align-self: flex-end; margin: auto 0 -2px; padding: 2px 10px; border: 2px solid #e8002f; border-radius: 999px;
+      background: #fff; color: #c4002a; font-size: 13px; font-weight: 800; letter-spacing: .06em; line-height: 1.5;
+    }
+    .item__pnote + .item__price { margin-top: 0; }
     .item__body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 10px 10px 12px; }
     .item__name { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.45; word-break: auto-phrase; }
     .item__vars { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
@@ -159,15 +169,19 @@
       function src(p) { return /^(https?:)?\/\//.test(p) || p.charAt(0) === '/' ? p : '../' + p; }
       // HTML の属性は ' で囲む（tools/check-data.mjs のリンク確認に引っかからないように）
       list.innerHTML = items.map(function (g, i) {
+        var badge = g.badge ? "<span class='item__badge'>" + esc(g.badge) + "</span>" : "";
         var img = g.image
-          ? "<div class='item__img'><span class='bg' style=\"background-image:url('" + esc(src(g.image)) + "')\" aria-hidden='true'></span>" +
+          ? "<div class='item__img'>" + badge + "<span class='bg' style=\"background-image:url('" + esc(src(g.image)) + "')\" aria-hidden='true'></span>" +
             "<img src='" + esc(src(g.image)) + "' alt='" + esc(g.name) + "' loading='" + (i < 4 ? "eager" : "lazy") + "' decoding='async' width='360' height='360'>" +
             (g.note ? "<span class='item__note'>" + esc(g.note) + "</span>" : "") + "</div>"
-          : "<div class='item__img is-none'><img src='../assets/img/logo/mark.svg' alt='' width='80' height='80'><span>画像準備中</span></div>";
-        var vars = (g.variants || []).length
-          ? "<ul class='item__vars' aria-label='種類'>" + g.variants.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>"
+          : "<div class='item__img is-none'>" + badge + "<img src='../assets/img/logo/mark.svg' alt='' width='80' height='80'><span>画像準備中</span></div>";
+        // 種類：{ name: "メイナ", hidden: true } は売り切れなどで表示しない
+        var variants = (g.variants || []).filter(function (v) { return v && !v.hidden; }).map(function (v) { return typeof v === "string" ? v : v.name; });
+        var vars = variants.length
+          ? "<ul class='item__vars' aria-label='種類'>" + variants.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>"
           : "";
-        var price = "<p class='item__price'>" + (g.each ? "<small class='each'>各</small>" : "") +
+        var pnote = g.priceNote ? "<p class='item__pnote'>" + esc(g.priceNote) + "</p>" : "";
+        var price = pnote + "<p class='item__price'>" + (g.each && variants.length !== 1 ? "<small class='each'>各</small>" : "") +
           "<b>" + Number(g.price).toLocaleString("ja-JP") + "</b><small>円</small></p>";
         return "<li class='item c-" + colors[i % colors.length] + "'>" + img +
           "<div class='item__body'><h2 class='item__name'>" + esc(g.name) + "</h2>" + vars + price + "</div></li>";

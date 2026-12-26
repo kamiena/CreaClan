@@ -136,6 +136,9 @@ CC_MENU.forEach((g, i) => {
   if (!g.name) err(where, 'name がありません');
   if (!Number.isInteger(g.price) || g.price < 0) err(where, `price "${g.price}" は数字だけで書いてください（例 1000）`);
   if (g.variants && !Array.isArray(g.variants)) err(where, 'variants は ["クレア", "メイナ"] のように書いてください');
+  (Array.isArray(g.variants) ? g.variants : []).forEach((v) => {
+    if (typeof v !== 'string' && !(v && typeof v.name === 'string')) err(where, `variants の ${JSON.stringify(v)} は "クレア" か { name: "クレア", hidden: true } の形にしてください`);
+  });
   if (g.image && !exists(g.image)) err(where, `画像 ${g.image} が見つかりません`);
 });
 
