@@ -20,6 +20,14 @@ window.CC_PICKUP = [
     color: "mint",
   },
   {
+    image: "assets/img/pickup/garden-dash.webp",
+    alt: "新作『ガーデンダッシュ』キービジュアル",
+    label: "新作",
+    title: "新作『ガーデンダッシュ』発表！ 冬コミC109でα版を無料配布しました",
+    url: "#works",
+    color: "yellow",
+  },
+  {
     image: "assets/img/pickup/kaiwai-hall.webp",
     alt: "BSフジ『界隈ほーる』で、近藤春菜さんが『ガーデンハント』をプレイ",
     label: "テレビ",
