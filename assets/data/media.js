@@ -25,6 +25,7 @@ window.CC_MEDIA = {
   ],
 
   articles: [
+  { date: "2026-12-26", media: "狐眼 月（note）", title: "大阪ゲームダンジョン2行ってきた", url: "https://note.com/kitsunemetsuki/n/n2fcaae74782b", type: "イベントレポ", work: "garden-dash" },
   { date: "2026-11-26", media: "17173.com", title: "《花园狩猎》首次海外参展！WePlay参展纪念限时80%折扣！（中国語記事）", url: "https://news.17173.com/content/11262026/001120893.shtml", type: "イベント紹介", work: "garden-hunt" },
   { date: "2026-08-18", media: "ゲーム前線 / Gaming Frontline", title: "【徹底解説】ガーデンハント レビュー「パックマンライクなゲーム」", url: "https://gamezensen.hatenablog.com/entry/Garden_Hunt_rreview", type: "レビュー", work: "garden-hunt" },
   { date: "2026-06-26", media: "ars●bit", title: "常設展示「404ゲームセンター：ars●bitセレクション」が始動（第1弾で『ガーデンハント』を展示）", url: "https://www.arsobit.com/exhibitions-20260626/", type: "展示", work: "garden-hunt" },
@@ -36,6 +37,7 @@ window.CC_MEDIA = {
   { date: "2026-01-17", media: "電撃オンライン", title: "ドットイート風ヌメヌメ×おにごっこアクション『ガーデンハント』が配信", url: "https://dengekionline.com/article/202601/63360", type: "ゲーム紹介", work: "garden-hunt" },
   { date: "2026-01-17", media: "るるいえ（note）", title: "少女と学園城、ガーデンハント　徒然ゲーム日記　1月17日", url: "https://note.com/gomabeaver/n/nda5c556d44ff", type: "レビュー", work: "garden-hunt" },
   { date: "2026-01-16", media: "GameWith", title: "『ガーデンハント』1月16日から発売開始！スライムを集めるドットイート風のヌメヌメおにごっこゲーム", url: "https://gamewith.jp/gamedb/13858/articles/52181", type: "ゲーム紹介", work: "garden-hunt" },
+  { date: "2026-01-16", media: "GamePavilion.jp", title: "ドットイート風ヌメヌメ×おにごっこアクション『ガーデンハント』2026年1月16日よりSteamにて配信開始", url: "https://gamepavilion.jp/garden-hunt/", type: "ゲーム紹介", work: "garden-hunt" },
   { date: "2025-12-06", media: "AUTOMATON WEST", title: "Garden slug-girl action, masochistic platforming and summer vacation nostalgia: 5 outdoorsy Japanese indie games（英語記事）", url: "https://automaton-media.com/en/news/garden-slug-girl-action-masochistic-platforming-and-summer-vacation-nostalgia-5-outdoorsy-japanese-indie-games/", type: "ゲーム紹介", work: "garden-hunt" },
   { date: "2025-11-10", media: "Raspberlyのブログ", title: "【イベントレポ】: 東京ゲームダンジョン10", url: "https://raspberly.hateblo.jp/entry/TokyoGameDungeon10", type: "イベントレポ", work: "garden-hunt" },
   { date: "2025-11-10", media: "GameFoliage", title: "【東京ゲームダンジョン10】開発者の情熱が詰まった注目インディー作品をレポート！", url: "https://gamefoliage.com/2025/11/10/tokyogamedungeon10_report/", type: "イベントレポ", work: "garden-hunt" },
@@ -44,6 +46,7 @@ window.CC_MEDIA = {
   { date: "2025-05-16", media: "Indie Freaks", title: "ヌメヌメっと滑りながら庭園迷路を駆け回るアクションゲーム『PRJ rain（仮）』ブースレポート【東京ゲームダンジョン8】", url: "https://www.indie-freaks.com/2025/05/tgd8-prj-rain", type: "イベントレポ", work: "garden-hunt" },
   { date: "2025-05-09", media: "リアルサウンド テック", title: "「東京ゲームダンジョン8」会場レポート（『PRJ rain』）", url: "https://realsound.jp/tech/2025/05/post-2013950.html", type: "イベントレポ", work: "garden-hunt" },
   { date: "2025-01-02", media: "Game*Spark", title: "「コミックマーケット105」インディーゲームブースレポート（『PRJ rain』）", url: "https://www.gamespark.jp/article/2025/01/02/148188.html", type: "イベントレポ", work: "garden-hunt" },
+  { date: "2023-08-23", media: "NEWS GEEK JAPAN", title: "走れ！クレアちゃん(Crea Run!)：プレイに基づくレビューと評価", url: "https://newsgeekjp.com/2023/08/23/crea-run/", type: "レビュー", work: "crea-run" },
   { date: "", media: "4Gamer.net", title: "PC版 走れ！クレアちゃん まとめページ", url: "https://www.4gamer.net/games/732/G073281/", type: "ゲーム紹介", work: "crea-run" },
   { date: "", media: "トレジャーアプリ", title: "アクションゲーム【走れ！クレアちゃん】クラフトでステージを駆け抜けよう", url: "https://treasure-app.pw/apps/8589", type: "レビュー", work: "crea-run" },
   { date: "", media: "インディゲーム部", title: "[インディーゲーム紹介] 走れ！クレアちゃん", url: "https://gameition.xsrv.jp/review-kurea/", type: "レビュー", work: "crea-run" },
