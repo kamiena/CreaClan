@@ -106,7 +106,10 @@ window.CC_NEWS = [
 
 【追記】大阪ゲームダンジョン2で初お披露目し、冬コミC109ではα版を無料配布しました！
 `,
-    links: [{ label: "X の投稿を見る", url: "https://x.com/creaclan_game/status/2131603388362310071" }],
+    links: [
+      { label: "『ガーデンダッシュ』公式サイト", url: "https://gardendash.kamiena.com/" },
+      { label: "X の投稿を見る", url: "https://x.com/creaclan_game/status/2131603388362310071" },
+    ],
   },
   {
     id: "2026-11-21-weplay",

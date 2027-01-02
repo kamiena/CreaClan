@@ -24,7 +24,7 @@ window.CC_PICKUP = [
     alt: "新作『ガーデンダッシュ』キービジュアル",
     label: "新作",
     title: "新作『ガーデンダッシュ』発表！ 冬コミC109でα版を無料配布しました",
-    url: "#works",
+    url: "https://gardendash.kamiena.com/",
     color: "yellow",
   },
   {
